@@ -1,0 +1,1002 @@
+[
+  {
+    "code": "AD",
+    "country": "安道尔"
+  },
+  {
+    "code": "AE",
+    "country": "阿联酋"
+  },
+  {
+    "code": "AF",
+    "country": "阿富汗"
+  },
+  {
+    "code": "AG",
+    "country": "安提瓜和巴布达"
+  },
+  {
+    "code": "AI",
+    "country": "安圭拉"
+  },
+  {
+    "code": "AL",
+    "country": "阿尔巴尼亚"
+  },
+  {
+    "code": "AM",
+    "country": "亚美尼亚"
+  },
+  {
+    "code": "AO",
+    "country": "安哥拉"
+  },
+  {
+    "code": "AQ",
+    "country": "南极洲"
+  },
+  {
+    "code": "AR",
+    "country": "阿根廷"
+  },
+  {
+    "code": "AS",
+    "country": "美属萨摩亚"
+  },
+  {
+    "code": "AT",
+    "country": "奥地利"
+  },
+  {
+    "code": "AU",
+    "country": "澳大利亚"
+  },
+  {
+    "code": "AW",
+    "country": "阿鲁巴"
+  },
+  {
+    "code": "AX",
+    "country": "奥兰群岛"
+  },
+  {
+    "code": "AZ",
+    "country": "阿塞拜疆"
+  },
+  {
+    "code": "BA",
+    "country": "波黑"
+  },
+  {
+    "code": "BB",
+    "country": "巴巴多斯"
+  },
+  {
+    "code": "BD",
+    "country": "孟加拉"
+  },
+  {
+    "code": "BE",
+    "country": "比利时"
+  },
+  {
+    "code": "BF",
+    "country": "布基纳法索"
+  },
+  {
+    "code": "BG",
+    "country": "保加利亚"
+  },
+  {
+    "code": "BH",
+    "country": "巴林"
+  },
+  {
+    "code": "BI",
+    "country": "布隆迪"
+  },
+  {
+    "code": "BJ",
+    "country": "贝宁"
+  },
+  {
+    "code": "BL",
+    "country": "圣巴泰勒米岛"
+  },
+  {
+    "code": "BM",
+    "country": "百慕大"
+  },
+  {
+    "code": "BN",
+    "country": "文莱"
+  },
+  {
+    "code": "BO",
+    "country": "玻利维亚"
+  },
+  {
+    "code": "BQ",
+    "country": "荷兰加勒比区"
+  },
+  {
+    "code": "BR",
+    "country": "巴西"
+  },
+  {
+    "code": "BS",
+    "country": "巴哈马"
+  },
+  {
+    "code": "BT",
+    "country": "不丹"
+  },
+  {
+    "code": "BV",
+    "country": "布韦岛"
+  },
+  {
+    "code": "BW",
+    "country": "博茨瓦纳"
+  },
+  {
+    "code": "BY",
+    "country": "白俄罗斯"
+  },
+  {
+    "code": "BZ",
+    "country": "伯利兹"
+  },
+  {
+    "code": "CA",
+    "country": "加拿大"
+  },
+  {
+    "code": "CC",
+    "country": "科科斯群岛"
+  },
+  {
+    "code": "CD",
+    "country": "刚果（民主共和国）"
+  },
+  {
+    "code": "CF",
+    "country": "中非"
+  },
+  {
+    "code": "CG",
+    "country": "刚果共和国"
+  },
+  {
+    "code": "CH",
+    "country": "瑞士"
+  },
+  {
+    "code": "CI",
+    "country": "科特迪瓦"
+  },
+  {
+    "code": "CK",
+    "country": "库克群岛"
+  },
+  {
+    "code": "CL",
+    "country": "智利"
+  },
+  {
+    "code": "CM",
+    "country": "喀麦隆"
+  },
+  {
+    "code": "CN",
+    "country": "中国"
+  },
+  {
+    "code": "CO",
+    "country": "哥伦比亚"
+  },
+  {
+    "code": "CR",
+    "country": "哥斯达黎加"
+  },
+  {
+    "code": "CU",
+    "country": "古巴"
+  },
+  {
+    "code": "CV",
+    "country": "佛得角"
+  },
+  {
+    "code": "CW",
+    "country": "库拉索岛"
+  },
+  {
+    "code": "CX",
+    "country": "圣诞岛"
+  },
+  {
+    "code": "CY",
+    "country": "塞浦路斯"
+  },
+  {
+    "code": "CZ",
+    "country": "捷克"
+  },
+  {
+    "code": "DE",
+    "country": "德国"
+  },
+  {
+    "code": "DJ",
+    "country": "吉布提"
+  },
+  {
+    "code": "DK",
+    "country": "丹麦"
+  },
+  {
+    "code": "DM",
+    "country": "多米尼克"
+  },
+  {
+    "code": "DO",
+    "country": "多米尼加"
+  },
+  {
+    "code": "DZ",
+    "country": "阿尔及利亚"
+  },
+  {
+    "code": "EC",
+    "country": "厄瓜多尔"
+  },
+  {
+    "code": "EE",
+    "country": "爱沙尼亚"
+  },
+  {
+    "code": "EG",
+    "country": "埃及"
+  },
+  {
+    "code": "EH",
+    "country": "西撒哈拉"
+  },
+  {
+    "code": "ER",
+    "country": "厄立特里亚"
+  },
+  {
+    "code": "ES",
+    "country": "西班牙"
+  },
+  {
+    "code": "ET",
+    "country": "埃塞俄比亚"
+  },
+  {
+    "code": "FI",
+    "country": "芬兰"
+  },
+  {
+    "code": "FJ",
+    "country": "斐济"
+  },
+  {
+    "code": "FK",
+    "country": "福克兰群岛"
+  },
+  {
+    "code": "FM",
+    "country": "密克罗尼西亚联邦"
+  },
+  {
+    "code": "FO",
+    "country": "法罗群岛"
+  },
+  {
+    "code": "FR",
+    "country": "法国"
+  },
+  {
+    "code": "GA",
+    "country": "加蓬"
+  },
+  {
+    "code": "GB",
+    "country": "英国"
+  },
+  {
+    "code": "GD",
+    "country": "格林纳达"
+  },
+  {
+    "code": "GE",
+    "country": "格鲁吉亚"
+  },
+  {
+    "code": "GF",
+    "country": "法属圭亚那"
+  },
+  {
+    "code": "GG",
+    "country": "根西岛"
+  },
+  {
+    "code": "GH",
+    "country": "加纳"
+  },
+  {
+    "code": "GI",
+    "country": "直布罗陀"
+  },
+  {
+    "code": "GL",
+    "country": "格陵兰"
+  },
+  {
+    "code": "GM",
+    "country": "冈比亚"
+  },
+  {
+    "code": "GN",
+    "country": "几内亚"
+  },
+  {
+    "code": "GP",
+    "country": "瓜德罗普"
+  },
+  {
+    "code": "GQ",
+    "country": "赤道几内亚"
+  },
+  {
+    "code": "GR",
+    "country": "希腊"
+  },
+  {
+    "code": "GS",
+    "country": "南乔治亚岛与南桑威奇群岛"
+  },
+  {
+    "code": "GT",
+    "country": "危地马拉"
+  },
+  {
+    "code": "GU",
+    "country": "关岛"
+  },
+  {
+    "code": "GW",
+    "country": "几内亚比绍"
+  },
+  {
+    "code": "GY",
+    "country": "圭亚那"
+  },
+  {
+    "code": "HK",
+    "country": "香港"
+  },
+  {
+    "code": "HM",
+    "country": "赫德岛和麦克唐纳群岛"
+  },
+  {
+    "code": "HN",
+    "country": "洪都拉斯"
+  },
+  {
+    "code": "HR",
+    "country": "克罗地亚"
+  },
+  {
+    "code": "HT",
+    "country": "海地"
+  },
+  {
+    "code": "HU",
+    "country": "匈牙利"
+  },
+  {
+    "code": "ID",
+    "country": "印尼"
+  },
+  {
+    "code": "IE",
+    "country": "爱尔兰"
+  },
+  {
+    "code": "IL",
+    "country": "以色列"
+  },
+  {
+    "code": "IM",
+    "country": "马恩岛"
+  },
+  {
+    "code": "IN",
+    "country": "印度"
+  },
+  {
+    "code": "IO",
+    "country": "英属印度洋领地"
+  },
+  {
+    "code": "IQ",
+    "country": "伊拉克"
+  },
+  {
+    "code": "IR",
+    "country": "伊朗"
+  },
+  {
+    "code": "IS",
+    "country": "冰岛"
+  },
+  {
+    "code": "IT",
+    "country": "意大利"
+  },
+  {
+    "code": "JE",
+    "country": "泽西岛"
+  },
+  {
+    "code": "JM",
+    "country": "牙买加"
+  },
+  {
+    "code": "JO",
+    "country": "约旦"
+  },
+  {
+    "code": "JP",
+    "country": "日本"
+  },
+  {
+    "code": "KE",
+    "country": "肯尼亚"
+  },
+  {
+    "code": "KG",
+    "country": "吉尔吉斯斯坦"
+  },
+  {
+    "code": "KH",
+    "country": "柬埔寨"
+  },
+  {
+    "code": "KI",
+    "country": "基里巴斯"
+  },
+  {
+    "code": "KM",
+    "country": "科摩罗"
+  },
+  {
+    "code": "KN",
+    "country": "圣基茨和尼维斯"
+  },
+  {
+    "code": "KP",
+    "country": "朝鲜"
+  },
+  {
+    "code": "KR",
+    "country": "韩国"
+  },
+  {
+    "code": "KW",
+    "country": "科威特"
+  },
+  {
+    "code": "KY",
+    "country": "开曼群岛"
+  },
+  {
+    "code": "KZ",
+    "country": "哈萨克斯坦"
+  },
+  {
+    "code": "LA",
+    "country": "老挝"
+  },
+  {
+    "code": "LB",
+    "country": "黎巴嫩"
+  },
+  {
+    "code": "LC",
+    "country": "圣卢西亚"
+  },
+  {
+    "code": "LI",
+    "country": "列支敦士登"
+  },
+  {
+    "code": "LK",
+    "country": "斯里兰卡"
+  },
+  {
+    "code": "LR",
+    "country": "利比里亚"
+  },
+  {
+    "code": "LS",
+    "country": "莱索托"
+  },
+  {
+    "code": "LT",
+    "country": "立陶宛"
+  },
+  {
+    "code": "LU",
+    "country": "卢森堡"
+  },
+  {
+    "code": "LV",
+    "country": "拉脱维亚"
+  },
+  {
+    "code": "LY",
+    "country": "利比亚"
+  },
+  {
+    "code": "MA",
+    "country": "摩洛哥"
+  },
+  {
+    "code": "MC",
+    "country": "摩纳哥"
+  },
+  {
+    "code": "MD",
+    "country": "摩尔多瓦"
+  },
+  {
+    "code": "ME",
+    "country": "黑山"
+  },
+  {
+    "code": "MF",
+    "country": "法属圣马丁"
+  },
+  {
+    "code": "MG",
+    "country": "马达加斯加"
+  },
+  {
+    "code": "MH",
+    "country": "马绍尔群岛"
+  },
+  {
+    "code": "MK",
+    "country": "北马其顿"
+  },
+  {
+    "code": "ML",
+    "country": "麻栗"
+  },
+  {
+    "code": "MM",
+    "country": "缅甸"
+  },
+  {
+    "code": "MN",
+    "country": "蒙古"
+  },
+  {
+    "code": "MO",
+    "country": "澳门"
+  },
+  {
+    "code": "MP",
+    "country": "北马里亚纳群岛"
+  },
+  {
+    "code": "MQ",
+    "country": "马提尼克"
+  },
+  {
+    "code": "MR",
+    "country": "毛里塔尼亚"
+  },
+  {
+    "code": "MS",
+    "country": "蒙塞拉特岛"
+  },
+  {
+    "code": "MT",
+    "country": "马耳他"
+  },
+  {
+    "code": "MU",
+    "country": "毛里求斯"
+  },
+  {
+    "code": "MV",
+    "country": "马尔代夫"
+  },
+  {
+    "code": "MW",
+    "country": "马拉维"
+  },
+  {
+    "code": "MX",
+    "country": "墨西哥"
+  },
+  {
+    "code": "MY",
+    "country": "马来西亚"
+  },
+  {
+    "code": "MZ",
+    "country": "莫桑比克"
+  },
+  {
+    "code": "NA",
+    "country": "纳米比亚"
+  },
+  {
+    "code": "NC",
+    "country": "新喀里多尼亚"
+  },
+  {
+    "code": "NE",
+    "country": "尼日尔"
+  },
+  {
+    "code": "NF",
+    "country": "诺福克岛"
+  },
+  {
+    "code": "NG",
+    "country": "尼日利亚"
+  },
+  {
+    "code": "NI",
+    "country": "尼加拉瓜"
+  },
+  {
+    "code": "NL",
+    "country": "荷兰"
+  },
+  {
+    "code": "NO",
+    "country": "挪威"
+  },
+  {
+    "code": "NP",
+    "country": "尼泊尔"
+  },
+  {
+    "code": "NR",
+    "country": "瑙鲁"
+  },
+  {
+    "code": "NU",
+    "country": "纽埃"
+  },
+  {
+    "code": "NZ",
+    "country": "新西兰"
+  },
+  {
+    "code": "OM",
+    "country": "阿曼"
+  },
+  {
+    "code": "PA",
+    "country": "巴拿马"
+  },
+  {
+    "code": "PE",
+    "country": "秘鲁"
+  },
+  {
+    "code": "PF",
+    "country": "法属波利尼西亚"
+  },
+  {
+    "code": "PG",
+    "country": "巴布亚新几内亚"
+  },
+  {
+    "code": "PH",
+    "country": "菲律宾"
+  },
+  {
+    "code": "PK",
+    "country": "巴基斯坦"
+  },
+  {
+    "code": "PL",
+    "country": "波兰"
+  },
+  {
+    "code": "PM",
+    "country": "圣皮埃尔和密克隆群岛"
+  },
+  {
+    "code": "PN",
+    "country": "皮特凯恩群岛"
+  },
+  {
+    "code": "PR",
+    "country": "波多黎各"
+  },
+  {
+    "code": "PS",
+    "country": "巴勒斯坦"
+  },
+  {
+    "code": "PT",
+    "country": "葡萄牙"
+  },
+  {
+    "code": "PW",
+    "country": "帕劳"
+  },
+  {
+    "code": "PY",
+    "country": "巴拉圭"
+  },
+  {
+    "code": "QA",
+    "country": "卡塔尔"
+  },
+  {
+    "code": "RE",
+    "country": "留尼旺"
+  },
+  {
+    "code": "RO",
+    "country": "罗马尼亚"
+  },
+  {
+    "code": "RS",
+    "country": "塞尔维亚"
+  },
+  {
+    "code": "RU",
+    "country": "俄罗斯"
+  },
+  {
+    "code": "RW",
+    "country": "卢旺达"
+  },
+  {
+    "code": "SA",
+    "country": "沙特阿拉伯"
+  },
+  {
+    "code": "SB",
+    "country": "所罗门群岛"
+  },
+  {
+    "code": "SC",
+    "country": "塞舌尔"
+  },
+  {
+    "code": "SD",
+    "country": "苏丹"
+  },
+  {
+    "code": "SE",
+    "country": "瑞典"
+  },
+  {
+    "code": "SG",
+    "country": "新加坡"
+  },
+  {
+    "code": "SH",
+    "country": "圣赫勒拿岛"
+  },
+  {
+    "code": "SI",
+    "country": "斯洛文尼亚"
+  },
+  {
+    "code": "SJ",
+    "country": "斯瓦尔巴群岛和扬马延岛"
+  },
+  {
+    "code": "SK",
+    "country": "斯洛伐克"
+  },
+  {
+    "code": "SL",
+    "country": "塞拉利昂"
+  },
+  {
+    "code": "SM",
+    "country": "圣马力诺"
+  },
+  {
+    "code": "SN",
+    "country": "塞内加尔"
+  },
+  {
+    "code": "SO",
+    "country": "索马里"
+  },
+  {
+    "code": "SR",
+    "country": "苏里南"
+  },
+  {
+    "code": "SS",
+    "country": "南苏丹"
+  },
+  {
+    "code": "ST",
+    "country": "圣多美和普林西比"
+  },
+  {
+    "code": "SV",
+    "country": "萨尔瓦多"
+  },
+  {
+    "code": "SX",
+    "country": "圣马丁岛"
+  },
+  {
+    "code": "SY",
+    "country": "叙利亚"
+  },
+  {
+    "code": "SZ",
+    "country": "斯威士兰"
+  },
+  {
+    "code": "TC",
+    "country": "特克斯和凯科斯群岛"
+  },
+  {
+    "code": "TD",
+    "country": "乍得"
+  },
+  {
+    "code": "TF",
+    "country": "法属南部领地"
+  },
+  {
+    "code": "TG",
+    "country": "多哥"
+  },
+  {
+    "code": "TH",
+    "country": "泰国"
+  },
+  {
+    "code": "TJ",
+    "country": "塔吉克斯坦"
+  },
+  {
+    "code": "TK",
+    "country": "托克劳群岛"
+  },
+  {
+    "code": "TL",
+    "country": "东帝汶"
+  },
+  {
+    "code": "TM",
+    "country": "土库曼斯坦"
+  },
+  {
+    "code": "TN",
+    "country": "突尼斯"
+  },
+  {
+    "code": "TO",
+    "country": "汤加"
+  },
+  {
+    "code": "TR",
+    "country": "土耳其"
+  },
+  {
+    "code": "TT",
+    "country": "特立尼达和多巴哥"
+  },
+  {
+    "code": "TV",
+    "country": "图瓦卢"
+  },
+  {
+    "code": "TW",
+    "country": "台湾省"
+  },
+  {
+    "code": "TZ",
+    "country": "坦桑尼亚"
+  },
+  {
+    "code": "UA",
+    "country": "乌克兰"
+  },
+  {
+    "code": "UG",
+    "country": "乌干达"
+  },
+  {
+    "code": "UM",
+    "country": "美国本土外小岛屿"
+  },
+  {
+    "code": "US",
+    "country": "美国"
+  },
+  {
+    "code": "UY",
+    "country": "乌拉圭"
+  },
+  {
+    "code": "UZ",
+    "country": "乌兹别克斯坦"
+  },
+  {
+    "code": "VA",
+    "country": "梵蒂冈"
+  },
+  {
+    "code": "VC",
+    "country": "圣文森特和格林纳丁斯"
+  },
+  {
+    "code": "VE",
+    "country": "委内瑞拉"
+  },
+  {
+    "code": "VG",
+    "country": "英属维尔京群岛"
+  },
+  {
+    "code": "VI",
+    "country": "美属维尔京群岛"
+  },
+  {
+    "code": "VN",
+    "country": "越南"
+  },
+  {
+    "code": "VU",
+    "country": "瓦努阿图"
+  },
+  {
+    "code": "WF",
+    "country": "瓦利斯和富圖納群島"
+  },
+  {
+    "code": "WS",
+    "country": "萨摩亚"
+  },
+  {
+    "code": "XK",
+    "country": ""
+  },
+  {
+    "code": "YE",
+    "country": "也门"
+  },
+  {
+    "code": "YT",
+    "country": "马约特"
+  },
+  {
+    "code": "ZA",
+    "country": "南非"
+  },
+  {
+    "code": "ZM",
+    "country": "赞比亚"
+  },
+  {
+    "code": "ZW",
+    "country": "津巴布韦"
+  }
+]

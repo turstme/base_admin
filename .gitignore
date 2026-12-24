@@ -1,0 +1,45 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.history
+*.timestamp-*.mjs
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.local
+
+stats.html
+
+# temp / local scratch artifacts
+_tmp_*/
+temp_table_*.png
+
+# 本地导入测试用大文件
+public/import-sample-*.csv
+
+# 演示仓库仅保留纯文本源码，排除二进制图片与地图数据
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.zip
+*.7z
+*.pdf
+*.ttf
+*.woff
+*.woff2
+*.mp4
+*.xlsx
+*.csv
+src/assets/json/geo/
+src/components/Chart/Map/
+README.en-US.md
+CHANGELOG.md

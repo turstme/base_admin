@@ -1,0 +1,643 @@
+@use "./reset";
+
+// 正文字体：仅使用系统内置字体栈，不再打包字体文件，无授权风险
+$font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", "PingFang SC",
+  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", arial, sans-serif;
+
+.app-container {
+  padding: 0 0 15px;
+}
+
+.search-bar {
+  padding: 10px;
+  margin: -15px -15px 10px;
+  background-color: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color-light);
+  box-shadow: 0 4px 6px 0 var(--el-box-shadow-light);
+
+  .el-form-item--default {
+    margin-bottom: 0;
+  }
+  // box-shadow: var(--el-box-shadow-light);
+}
+
+.table-container > .el-card__header {
+  padding: calc(var(--el-card-padding) - 8px) var(--el-card-padding);
+}
+
+.link-type,
+.link-type:focus {
+  color: #337ab7;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(32 160 255);
+  }
+}
+
+.search-container .el-form .el-input {
+  width: 16rem !important;
+}
+
+// /* 自定义表头背景色 */
+// :deep(.el-table__header-wrapper th) {
+//   background-color: #f5f7fa; /* 你可以根据需要更改颜色 */
+// }
+
+// VXE
+
+.vxe-table--header-wrapper {
+  overflow: hidden;
+}
+
+.vxe-table--render-default {
+  --vxe-ui-table-row-hover-background-color: rgb(
+    55
+    72
+    211 /
+    5.5%
+  ) !important;
+}
+
+.vxe-header--column {
+  padding: 0 !important;
+  font-family: $font-family-base !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #757886;
+  background-color: #f2f6fc !important;
+  border-bottom: none !important;
+}
+
+.vxe-body--column {
+  height: 64px !important;
+  font-family: $font-family-base !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  // background-color: #f5f7fa !important; /* 自定义背景色 */
+  color: #081735 !important; /* 可选：设置文字颜色 */
+}
+
+.vxe-toolbar {
+  padding: 0 !important;
+}
+
+.vxe-table--render-default .vxe-cell--checkbox .vxe-checkbox--icon {
+  font-weight: 400 !important;
+}
+
+// vxe 自定义列工具栏最小高度，解决列表数据少问题
+.vxe-table-custom-wrapper {
+  z-index: 9999;
+  min-height: 150px;
+}
+
+// vxe-pc-ui 的 tooltip 渲染在 body 下，z-index 基于 dom-zindex 从 1000 自增，
+// 而 element-plus 的 drawer/modal 遮罩层从 2000 起，会盖住 tooltip（如离线导出任务抽屉内 show-overflow 悬浮不显示完整内容）
+// 用 !important 覆盖组件内联 z-index，确保 tooltip 始终在 element-plus 弹层之上
+.vxe-tooltip--wrapper {
+  z-index: 9999 !important;
+}
+
+.el-table__header-wrapper th {
+  // background-color: #f5f7fa !important; /* 自定义背景色 */
+  // color: #333; /* 可选：设置文字颜色 */
+  background-color: #f2f6fc !important; /* 自定义背景色 */
+}
+
+.el-table__header-wrapper {
+}
+
+.el-table th {
+  // border: 1px solid #ebeef5; /* 设置表格内边框（行与行之间） */
+}
+
+.el-card {
+  box-shadow: 0 4px 10px 0 var(--el-box-shadow-light) !important;
+}
+
+.el-card__header {
+  padding: 10px !important;
+}
+
+.chart_title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 图表卡片标题: 窄屏下按视口宽度自动收小字号(≥1280px 仍是 16px)。
+   长标题在小屏会换行, 而同一行里只有部分标题换行时, 该卡片头部会被撑高,
+   连带它的图表区高度/缩放比例与同排其它卡片不一致。 */
+.el-card__header .chart_title {
+  min-width: 0;
+  font-size: clamp(12px, 1.25vw, 16px);
+}
+
+.card-no-padding {
+  .el-card__body {
+    padding: 10px !important;
+    overflow: hidden;
+  }
+}
+
+/* 下载进度 / 清库 loading 遮罩：深色背景上白字白圈，避免默认深蓝看不清 */
+.download-loading-mask .el-loading-spinner,
+.clear-loading-mask .el-loading-spinner {
+  .el-loading-text {
+    color: #fff;
+  }
+
+  .circular .path {
+    stroke: #fff;
+  }
+}
+
+/* 为描述列表添加自定义类 */
+.custom-descriptions .el-descriptions__body {
+  word-break: break-all; /* 允许在单词内换行 */
+  white-space: normal; /* 允许换行 */
+}
+
+.custom-time-style {
+  color: #747cb3 !important;
+}
+
+/* 时间字段两行显示：第一行年月日，第二行时分秒 */
+.time-split-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.el-tooltip__popper {
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.longToolTip {
+  max-width: 30vw !important;
+}
+
+.cell-item {
+  white-space: nowrap;
+}
+
+.el-descriptions__content {
+  width: clamp(300px, 15vw, 20vw) !important;
+  // min-width: 300px;
+  word-break: break-all;
+}
+
+.el-descriptions__label {
+  // width: clamp(100px, 100px, 100px);
+  width: 100px;
+}
+
+.el-form-item__label {
+  font-weight: 700;
+}
+
+.app-main {
+  // min-width: 1200px;
+  padding: 15px;
+}
+
+.el-select el-select--default {
+  width: 100%;
+  background-color: red;
+}
+
+.searchBtns {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+// 列表悬浮框被遮挡
+.myTooltips {
+  /* 设置为弹性盒子布局 */
+  display: -webkit-box;
+  max-width: 80% !important;
+  overflow: hidden;
+
+  /* 限制显示的文本行数 */
+  -webkit-line-clamp: 10;
+
+  /* 启用-webkit-line-clamp属性 */
+  -webkit-box-orient: vertical;
+}
+// 2行显示省略号
+.longText {
+  /* 设置为弹性盒子布局 */
+  display: -webkit-box;
+  // max-width: 80% !important;
+  overflow: hidden;
+
+  /* 限制显示的文本行数 */
+  -webkit-line-clamp: 2;
+
+  /* 启用-webkit-line-clamp属性 */
+  -webkit-box-orient: vertical;
+}
+// 可点击文字样式
+.clickable-text {
+  color: #409eff;
+  cursor: pointer;
+}
+
+/* tree border */
+.tree-border {
+  width: 100%;
+  margin-top: 5px;
+  background: var(--el-bg-color, #fff) none;
+  border: 1px solid var(--el-border-color-light, #e5e6e7);
+  border-radius: 4px;
+}
+
+.text-preview-dialog {
+  width: 50% !important;
+  max-width: none !important;
+}
+
+/* 公共按钮样式（主操作实心强调，其余浅色描边，颜色跟随主题配置） */
+.el-button.btn-primary,
+.el-button.btn-success,
+.el-button.btn-warning,
+.el-button.btn-danger,
+.el-button.btn-info {
+  height: 32px;
+  padding: 0 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  border-radius: 8px !important;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+/* 按钮内的图标与文字间距，实心按钮图标继承白色 */
+.el-button.btn-primary [class*="el-icon"] + span,
+.el-button.btn-success [class*="el-icon"] + span,
+.el-button.btn-warning [class*="el-icon"] + span,
+.el-button.btn-danger [class*="el-icon"] + span,
+.el-button.btn-info [class*="el-icon"] + span {
+  margin-left: 5px;
+}
+
+.el-button.btn-primary {
+  --btn-accent: var(--btn-color-primary);
+}
+
+/* 「新增/导入」等次级操作也走主色系，避免与主按钮撞成两种色块 */
+.el-button.btn-success {
+  --btn-accent: var(--btn-color-primary);
+}
+
+.el-button.btn-warning {
+  --btn-accent: var(--el-color-warning);
+}
+
+.el-button.btn-danger {
+  --btn-accent: var(--el-color-danger);
+}
+
+.el-button.btn-info {
+  --btn-accent: var(--el-color-info);
+}
+
+/* 主操作：实心按钮 */
+.el-button.btn-primary {
+  color: #fff !important;
+  background: var(--btn-accent) !important;
+  border: 1px solid var(--btn-accent) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--btn-accent) 22%, transparent);
+}
+
+.el-button.btn-primary:not(.is-disabled):hover,
+.el-button.btn-primary:not(.is-disabled):focus {
+  color: #fff !important;
+  background: color-mix(in srgb, var(--btn-accent) 84%, #fff) !important;
+  border-color: color-mix(in srgb, var(--btn-accent) 84%, #fff) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--btn-accent) 28%, transparent);
+}
+
+.el-button.btn-primary:not(.is-disabled):active {
+  background: color-mix(in srgb, var(--btn-accent) 90%, #000) !important;
+  border-color: color-mix(in srgb, var(--btn-accent) 90%, #000) !important;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--btn-accent) 22%, transparent);
+}
+
+/* 次级操作：浅色底 + 同色描边 */
+.el-button.btn-success,
+.el-button.btn-warning,
+.el-button.btn-danger,
+.el-button.btn-info {
+  color: var(--btn-accent) !important;
+  background: color-mix(
+    in srgb,
+    var(--btn-accent) 8%,
+    transparent
+  ) !important;
+  border: 1px solid
+    color-mix(in srgb, var(--btn-accent) 26%, transparent) !important;
+}
+
+.el-button.btn-success:not(.is-disabled):hover,
+.el-button.btn-success:not(.is-disabled):focus,
+.el-button.btn-warning:not(.is-disabled):hover,
+.el-button.btn-warning:not(.is-disabled):focus,
+.el-button.btn-danger:not(.is-disabled):hover,
+.el-button.btn-danger:not(.is-disabled):focus,
+.el-button.btn-info:not(.is-disabled):hover,
+.el-button.btn-info:not(.is-disabled):focus {
+  color: var(--btn-accent) !important;
+  background: color-mix(in srgb, var(--btn-accent) 14%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--btn-accent) 45%,
+    transparent
+  ) !important;
+}
+
+.el-button.btn-success:not(.is-disabled):active,
+.el-button.btn-warning:not(.is-disabled):active,
+.el-button.btn-danger:not(.is-disabled):active,
+.el-button.btn-info:not(.is-disabled):active {
+  color: var(--btn-accent) !important;
+  background: color-mix(in srgb, var(--btn-accent) 20%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--btn-accent) 60%,
+    transparent
+  ) !important;
+}
+
+/* 禁用态：保留配色，降低存在感 */
+.el-button.btn-primary.is-disabled,
+.el-button.btn-success.is-disabled,
+.el-button.btn-warning.is-disabled,
+.el-button.btn-danger.is-disabled,
+.el-button.btn-info.is-disabled {
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+/* 搜索/重置按钮样式（参考 SearchPlus 组件） */
+.el-button.btn-search {
+  padding: 0 16px;
+  font-weight: 500;
+  color: #5a68e8 !important;
+  text-transform: none;
+  background: linear-gradient(
+    270deg,
+    rgb(122 135 253 / 10%) 0%,
+    rgb(37 57 223 / 10%) 100%
+  ) !important;
+  border: 1px solid rgb(122 135 253 / 24%) !important;
+  border-radius: 8px !important;
+}
+
+.el-button.btn-search:hover {
+  color: #4b59e0 !important;
+  background: linear-gradient(
+    270deg,
+    rgb(122 135 253 / 18%) 0%,
+    rgb(37 57 223 / 18%) 100%
+  ) !important;
+  border-color: rgb(122 135 253 / 40%) !important;
+}
+
+.el-button.btn-reset {
+  padding: 0 16px;
+  margin-left: -2px;
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: 400;
+  color: #747cb3 !important;
+  background: linear-gradient(270deg, #f2f6fc 0%, #fff 100%) !important;
+  border: 1px solid #e6ebf5 !important;
+  border-radius: 8px !important;
+}
+
+.el-button.btn-reset:hover {
+  color: #5b64a0 !important;
+  border-color: #d5ddee !important;
+}
+
+/* 展开/折叠按钮样式 */
+.el-button.btn-expand {
+  padding: 0 16px;
+  color: #747cb3 !important;
+  background: linear-gradient(
+    270deg,
+    rgb(144 147 153 / 10%) 0%,
+    rgb(90 93 99 / 10%) 100%
+  ) !important;
+  border: 1px solid rgb(144 147 153 / 30%) !important;
+  border-radius: 8px !important;
+}
+
+/* 列表工具栏的刷新/列设置：轻量中性按钮，hover 才浮出主题色，避免和主次按钮抢视觉 */
+.vxe-toolbar .vxe-button.toolbar-refresh,
+.vxe-toolbar
+  .vxe-tools--operate
+  .vxe-button.vxe-toolbar-custom-target.is--circle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px !important;
+  padding: 0 !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--el-text-color-regular, #606266) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    color: var(--btn-color-primary, #2c43ff) !important;
+    background: color-mix(
+      in srgb,
+      var(--btn-color-primary, #2c43ff) 9%,
+      transparent
+    ) !important;
+  }
+
+  &:active {
+    background: color-mix(
+      in srgb,
+      var(--btn-color-primary, #2c43ff) 15%,
+      transparent
+    ) !important;
+  }
+}
+
+.vxe-toolbar .vxe-button.toolbar-refresh {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 10px !important;
+
+  .vxe-button--content {
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* 覆盖 vxe 对最后一个按钮 margin-right: 0 的默认行为，与列设置保持间距 */
+.vxe-toolbar .vxe-tool--item-wrapper .vxe-button.toolbar-refresh {
+  margin-right: 8px;
+}
+
+/* 刷新图标：hover 时转一圈，给出可点击的动效反馈 */
+.toolbar-refresh__icon {
+  margin-right: 5px;
+  font-size: 15px;
+  transition: transform 0.5s ease;
+}
+
+.vxe-toolbar .vxe-button.toolbar-refresh:hover .toolbar-refresh__icon {
+  transform: rotate(180deg);
+}
+
+/* 列设置按钮保持 32px 方形，与刷新按钮同一行等高 */
+.vxe-toolbar
+  .vxe-tools--operate
+  .vxe-button.vxe-toolbar-custom-target.is--circle {
+  width: 32px !important;
+  min-width: 32px !important;
+}
+
+/* popover 触发按钮样式（与 DictLabel/Tag 风格统一） */
+.popover-trigger-btn {
+  padding: 0 20px;
+  font-weight: 550;
+  color: var(--btn-color-primary) !important;
+  background: color-mix(
+    in srgb,
+    var(--btn-color-primary) 10%,
+    transparent
+  ) !important;
+  border: none !important;
+  border-radius: 24px !important;
+}
+
+.popover-trigger-btn:hover {
+  // background-color: #d9ecff !important;
+  // color: #409eff !important;
+}
+
+/* 移除 VueJsonPretty 树节点的 hover 行高亮背景（加 !important 防止被库样式按加载顺序覆盖） */
+.vjs-tree-node:hover,
+.vjs-tree-node.is-highlight {
+  background-color: transparent !important;
+}
+
+/* 开关颜色：开启用成功色，关闭用信息色 */
+.el-switch.is-checked .el-switch__core {
+  background-color: var(--el-color-success) !important;
+  border-color: var(--el-color-success) !important;
+}
+
+.el-switch .el-switch__core {
+  background-color: var(--el-color-info) !important;
+  border-color: var(--el-color-info) !important;
+}
+
+/* 指令导入失败弹窗：默认 420px 太窄，错误明细较长时需要更宽的行宽 */
+.el-message-box.import-error-dialog {
+  width: 560px;
+  max-width: 92vw;
+}
+
+/* ============================================
+   现代简约风格滚动条（对齐运维管理平台原型）
+   8px 细条 + 半透明滑块 + 悬停/拖动加深
+   亮色页面用深色滑块，大屏深色用白色滑块
+   ============================================ */
+
+html {
+  --sb-track: rgb(0 0 0 / 4%);
+  --sb-thumb: rgb(0 0 0 / 18%);
+  --sb-thumb-hover: rgb(0 0 0 / 28%);
+  --sb-thumb-active: rgb(0 0 0 / 38%);
+
+  scrollbar-color: var(--sb-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+html.dark,
+body.screen-mode {
+  --sb-track: rgb(255 255 255 / 6%);
+  --sb-thumb: rgb(255 255 255 / 18%);
+  --sb-thumb-hover: rgb(255 255 255 / 28%);
+  --sb-thumb-active: rgb(255 255 255 / 38%);
+}
+
+/* 滚动条整体容器（Webkit: Chrome / Safari / Edge） */
+html ::-webkit-scrollbar,
+.el-scrollbar__wrap::-webkit-scrollbar,
+.vxe-table--render-default ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* 滚动条轨道（背景槽）与两轨交汇角 */
+html ::-webkit-scrollbar-track,
+html ::-webkit-scrollbar-corner,
+.el-scrollbar__wrap::-webkit-scrollbar-track,
+.vxe-table--render-default ::-webkit-scrollbar-track,
+.vxe-table--render-default ::-webkit-scrollbar-corner {
+  background: var(--sb-track);
+  border-radius: 8px;
+}
+
+/* 滚动条滑块：内缩 2px 让滑块比轨道更细，视觉更轻 */
+html ::-webkit-scrollbar-thumb,
+.el-scrollbar__wrap::-webkit-scrollbar-thumb,
+.vxe-table--render-default ::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+/* 滑块悬停 */
+html ::-webkit-scrollbar-thumb:hover,
+.el-scrollbar__wrap::-webkit-scrollbar-thumb:hover,
+.vxe-table--render-default ::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* 滑块激活/拖动 */
+html ::-webkit-scrollbar-thumb:active,
+.el-scrollbar__wrap::-webkit-scrollbar-thumb:active,
+.vxe-table--render-default ::-webkit-scrollbar-thumb:active {
+  background: var(--sb-thumb-active);
+  background-clip: padding-box;
+}
+
+/* Element Plus 自绘滚动条 */
+.el-scrollbar__thumb {
+  background: var(--sb-thumb) !important;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.el-scrollbar__thumb:hover {
+  background: var(--sb-thumb-hover) !important;
+}
+
+.el-scrollbar__thumb:active {
+  background: var(--sb-thumb-active) !important;
+}

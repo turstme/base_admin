@@ -1,0 +1,1195 @@
+/**
+ * 运维管理平台 · 大屏主题
+ * 移植自《运维管理平台原型》，并在面板 / 数字 / 边框上增加 HUD 辉光与扫描动效。
+ * 所有规则限定在 .screen-root 内，避免影响项目其余样式。
+ */
+
+/* 扫描光带刻意做得很淡（峰值 4% 不透明度 + 20s 周期），只作为呼吸感，不抢内容 */
+@keyframes scan-move {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -260px, 0);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 100vh, 0);
+  }
+}
+
+/* 大屏页面挂载时给 body 加 class：让 Element Plus / vxe 的浮层（下拉、日期面板、提示）
+   也跟随深色，不依赖全局主题。 */
+body.screen-mode {
+  --el-color-primary: #6f9ce8;
+  --el-color-primary-light-3: #93b6ec;
+  --el-bg-color: #0f141c;
+  --el-bg-color-overlay: #16171a;
+  --el-bg-color-page: #080b12;
+  --el-fill-color-blank: rgb(22 23 26 / 94%);
+  --el-fill-color-light: rgb(255 255 255 / 9%);
+  --el-fill-color-lighter: rgb(255 255 255 / 5%);
+  --el-fill-color-dark: rgb(255 255 255 / 15%);
+  --el-fill-color-darker: rgb(255 255 255 / 20%);
+  --el-border-color: rgb(255 255 255 / 18%);
+  --el-border-color-light: rgb(255 255 255 / 15%);
+  --el-border-color-lighter: rgb(255 255 255 / 11%);
+  --el-border-color-extra-light: rgb(255 255 255 / 8%);
+  --el-text-color-primary: #f4f8ff;
+  --el-text-color-regular: rgb(238 246 255 / 82%);
+  --el-text-color-secondary: rgb(238 246 255 / 64%);
+  --el-text-color-placeholder: rgb(238 246 255 / 45%);
+  --el-text-color-disabled: rgb(238 246 255 / 28%);
+  --el-disabled-bg-color: rgb(255 255 255 / 5%);
+  --el-disabled-border-color: rgb(255 255 255 / 10%);
+  --el-box-shadow-light: 0 14px 40px -16px rgb(2 6 16 / 85%);
+  --el-mask-color: rgb(4 8 18 / 78%);
+
+  /* 强调色: 供浮层(抽屉/下拉)内的样式复用, 与页面内 --cyan 保持一致 */
+  --cyan: #4de3c6;
+  --cyan-soft: #9fe8dc;
+
+  /* 语义色: 页面内的同名变量定义在 .screen-root 上, 浮层(抽屉/弹框/下拉)被 teleport
+     到 body 后取不到, 这里在 body 上补一份, 让浮层里的状态标签与列表同色 */
+  --blue: #7fa9ff;
+  --yellow: #ffc76b;
+  --red: #ff7f88;
+  --green: #62e2a6;
+  --orange: #ffab6b;
+  --purple: #a99bff;
+  --txt: #fff;
+  --txt2: rgb(255 255 255 / 76%);
+  --txt3: rgb(255 255 255 / 54%);
+
+  background: #070a16;
+
+  .el-button {
+    --el-button-bg-color: rgb(255 255 255 / 8%);
+    --el-button-border-color: rgb(255 255 255 / 20%);
+    --el-button-text-color: rgb(240 247 255 / 88%);
+    --el-button-hover-bg-color: rgb(255 255 255 / 16%);
+    --el-button-hover-border-color: rgb(255 255 255 / 40%);
+    --el-button-hover-text-color: #fff;
+  }
+
+  /* ===== 列表 loading（v-loading）=====
+     Element Plus 默认是深蓝半透明蒙板 + 42px 蓝色大环，放在大屏深色列表上整块泛蓝；
+     这里换成近黑玻璃 + 小号环形进度（弧头用 --cyan），与 device-monitor 的小 loader 一致。 */
+  .el-loading-mask {
+    /* Element Plus 用 el-loading-fade 做淡入淡出，起止的几帧蒙板是半透明的：
+       列表里的毛玻璃固定列、以及还没换掉的旧数据会从蒙板缝里透出来，
+       看起来就是「毛玻璃先闪一下，然后才被蒙板盖住」。这里直接关掉过渡，
+       蒙板跟着 loading 状态一次性出现/撤走，不再有半透明中间态。 */
+    transition: none;
+    background-color: rgb(8 10 14 / 68%);
+    backdrop-filter: blur(2px);
+
+    &.el-loading-fade-enter-from,
+    &.el-loading-fade-leave-from {
+      opacity: 1;
+    }
+
+    .el-loading-spinner {
+      margin-top: -10px;
+
+      .circular {
+        width: 20px;
+        height: 20px;
+      }
+
+      .path {
+        stroke: var(--cyan);
+        stroke-linecap: round;
+        stroke-width: 5;
+      }
+    }
+
+    .el-loading-text {
+      color: var(--txt2);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .el-button:not(.is-text, .is-link) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+  }
+
+  /* ===== 浮层：抽屉 =====
+     抽屉的底色不能用页面的 --el-bg-color(#0f141c)，那是偏蓝的黑，浮层上会显出一整片深蓝；
+     与下拉/提示统一成中性深灰玻璃渐变（参考系统的处理方式）。 */
+  .el-drawer {
+    background: linear-gradient(
+      160deg,
+      rgb(38 40 44 / 96%) 0%,
+      rgb(24 25 28 / 98%) 52%,
+      rgb(31 33 36 / 96%) 100%
+    );
+    border-left: 1px solid rgb(255 255 255 / 14%);
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 8%),
+      -24px 0 70px rgb(0 0 0 / 62%);
+  }
+
+  /* ===== 浮层：下拉 / 日期时间面板 / 悬浮提示 ===== */
+  .el-popper.is-light,
+  .el-popper.is-dark {
+    color: rgb(238 246 255 / 92%);
+    background: linear-gradient(
+      160deg,
+      rgb(38 40 44 / 94%) 0%,
+      rgb(24 25 28 / 96%) 52%,
+      rgb(31 33 36 / 94%) 100%
+    );
+    backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      inset 0 -1px 0 rgb(255 255 255 / 6%),
+      0 22px 50px -18px rgb(0 0 0 / 92%);
+
+    .el-popper__arrow::before {
+      background: rgb(27 28 32 / 96%);
+      border: 1px solid rgb(255 255 255 / 16%);
+    }
+  }
+
+  /* 悬浮提示：长文本换行，避免撑成一整行 */
+  .el-popper.sq-tip {
+    max-width: 340px;
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    word-break: break-word;
+  }
+
+  /* 下拉选项：中性白玻璃高亮 + 薄荷细边，不再走蓝色 */
+  .el-select-dropdown__item {
+    color: rgb(238 246 255 / 74%);
+    border-radius: 8px;
+
+    &.is-hovering {
+      color: #fff;
+      background: rgb(255 255 255 / 9%);
+    }
+
+    &.is-selected {
+      font-weight: 600;
+      color: #fff;
+      background: rgb(255 255 255 / 13%);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+    }
+
+    &.is-selected.is-hovering {
+      background: rgb(255 255 255 / 18%);
+    }
+
+    &.is-disabled {
+      color: rgb(238 246 255 / 26%);
+    }
+  }
+
+  .el-select-dropdown__list {
+    padding: 5px;
+  }
+
+  /* 日期 / 时间面板：去除深蓝，统一亮白玻璃 + 薄荷点缀 */
+  .el-picker-panel {
+    color: var(--el-text-color-regular);
+    background: transparent;
+    border: none;
+
+    --el-datepicker-inrange-bg-color: rgb(255 255 255 / 8%);
+    --el-datepicker-inrange-hover-bg-color: rgb(255 255 255 / 12%);
+    --el-picker-arrow-hover-color: #fff;
+  }
+
+  .el-picker-panel__icon-btn:hover,
+  .el-picker-panel__icon-btn:focus-visible {
+    color: #fff;
+  }
+
+  .el-date-picker__header-label {
+    color: rgb(238 246 255 / 74%);
+
+    &:hover,
+    &.active {
+      color: #fff;
+    }
+  }
+
+  .el-date-table {
+    th {
+      color: rgb(238 246 255 / 45%);
+    }
+
+    td.available:hover .el-date-table-cell__text {
+      color: #fff;
+      background: rgb(255 255 255 / 12%);
+    }
+
+    td.today .el-date-table-cell__text {
+      color: #9fe8dc;
+      box-shadow: inset 0 0 0 1px rgb(159 232 220 / 42%);
+    }
+
+    td.in-range .el-date-table-cell {
+      background: rgb(255 255 255 / 8%);
+    }
+
+    /* 选中日 / 起止日：亮白玻璃底 + 深色字 */
+    td.current:not(.disabled) .el-date-table-cell__text,
+    td.start-date .el-date-table-cell__text,
+    td.end-date .el-date-table-cell__text {
+      font-weight: 700;
+      color: #07201b;
+      background-image: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 70%),
+          rgb(255 255 255 / 0%) 60%
+        ),
+        linear-gradient(160deg, #f5fffd 0%, #d5f3ec 50%, #b4e5da 100%);
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 65%),
+        0 8px 18px -12px rgb(120 226 205 / 85%);
+    }
+  }
+
+  .el-month-table td .cell,
+  .el-year-table td .cell {
+    color: rgb(238 246 255 / 74%);
+    border-radius: 8px;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .el-month-table td.current:not(.disabled) .cell,
+  .el-year-table td.current:not(.disabled) .cell {
+    font-weight: 700;
+    color: #07201b;
+    background: linear-gradient(160deg, #f5fffd 0%, #d5f3ec 50%, #b4e5da 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 65%);
+  }
+
+  .el-picker-panel__footer {
+    background: transparent;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .el-time-panel {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* datetime 内嵌的时间 spinner 浮层需不透明, 否则日历数字会透出来 */
+  .el-picker-panel .el-time-panel {
+    margin: 5px 0;
+    background: linear-gradient(
+      160deg,
+      rgb(38 40 44 / 98%) 0%,
+      rgb(24 25 28 / 99%) 52%,
+      rgb(31 33 36 / 98%) 100%
+    );
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      0 16px 38px -16px rgb(0 0 0 / 92%);
+  }
+
+  /* 时间 spinner 每列原生滚动条藏在 spinner 内, 不影响页面/表格的细滚动条 */
+  .el-time-spinner__wrapper .el-scrollbar__wrap {
+    scrollbar-width: none;
+  }
+
+  .el-time-spinner__wrapper .el-scrollbar__wrap::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* EP 自绘的自定义滚动条(hover 时内联 display:block) 一并藏掉; 滚轮/点击仍可滚动 */
+  .el-time-spinner__wrapper .el-scrollbar__bar {
+    display: none !important;
+  }
+
+  .el-time-spinner__item {
+    /* 用 2px 透明 border 缩出间隙, 背景/内描边只画在 padding-box; height 仍为 32px */
+    line-height: 28px;
+    color: rgb(238 246 255 / 62%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    &:hover:not(.is-disabled) {
+      color: #fff;
+      background-color: rgb(255 255 255 / 10%);
+      background-clip: padding-box;
+    }
+
+    /* 选中项：与日期 / 月份 / 年份选中态统一（薄荷渐变 + 深色字 + 白内描边） */
+    &.is-active:not(.is-disabled) {
+      font-weight: 700;
+      color: #07201b;
+      background-image: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 70%),
+          rgb(255 255 255 / 0%) 60%
+        ),
+        linear-gradient(160deg, #f5fffd 0%, #d5f3ec 50%, #b4e5da 100%);
+      background-clip: padding-box;
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 65%),
+        0 8px 18px -12px rgb(120 226 205 / 85%);
+    }
+  }
+
+  .el-time-panel__btn.confirm {
+    color: #9fe8dc;
+  }
+
+  .el-input__wrapper,
+  .el-select__wrapper {
+    background: rgb(255 255 255 / 8%);
+    border-radius: 11px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 20%),
+      inset 0 0 0 1px rgb(255 255 255 / 16%);
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 26%),
+        inset 0 0 0 1px rgb(255 255 255 / 26%);
+    }
+
+    &.is-focus {
+      background: rgb(255 255 255 / 14%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 30%),
+        inset 0 0 0 1px rgb(255 255 255 / 48%),
+        0 0 0 3px rgb(140 227 210 / 14%);
+    }
+  }
+
+  .el-input__inner,
+  .el-select__placeholder {
+    color: rgb(244 250 255 / 92%);
+  }
+
+  /* 项目全局 index.scss 用 !important 把 vxe 表头/单元格固定成亮色，
+     大屏内必须用更高优先级 + !important 覆盖回来。 */
+  .vxe-table {
+    --vxe-ui-font-color: rgb(240 247 255 / 86%);
+    --vxe-ui-font-primary-color: #a9c8ff;
+    --vxe-ui-layout-background-color: transparent;
+
+    color: rgb(240 247 255 / 86%);
+    background: transparent;
+  }
+
+  /* 表头 / 表体 / 表尾都不铺底色，表格直接落在卡片的玻璃渐变上 */
+  .vxe-table--header-wrapper,
+  .vxe-table--body-wrapper,
+  .vxe-table--footer-wrapper {
+    background: transparent !important;
+  }
+
+  /* 固定列是覆盖在表格之上的独立层，横向滚动时下方列会从它底下穿过。
+     这里不铺任何颜色（实色会在玻璃渐变上浮出竖条），只靠 blur 把穿过的
+     内容糊掉，固定列自身仍透出卡片的玻璃渐变。 */
+  .vxe-table--fixed-left-wrapper,
+  .vxe-table--fixed-right-wrapper {
+    background: transparent !important;
+    backdrop-filter: blur(9px);
+  }
+
+  .vxe-header--column {
+    height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    color: rgb(240 247 255 / 58%) !important;
+    background-color: rgb(255 255 255 / 7%) !important;
+    border-bottom: 1px solid rgb(255 255 255 / 12%) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
+  }
+
+  .vxe-body--column {
+    height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 12.5px !important;
+    color: rgb(244 250 255 / 90%) !important;
+  }
+
+  .vxe-body--row {
+    position: relative;
+    cursor: pointer;
+    background: transparent !important;
+
+    &.row--stripe {
+      background: rgb(255 255 255 / 2%) !important;
+    }
+
+    &.row--hover,
+    &:hover {
+      background: rgb(111 156 232 / 10%) !important;
+
+      /* 悬浮行左缘 2px 薄荷光条（对齐运维管理平台列表悬浮样式） */
+      &::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        width: 2px;
+        content: "";
+        background: var(--cyan);
+      }
+    }
+
+    /* vxe 会再给单元格刷一层悬浮底色，这里只保留行级底色，避免叠加发亮 */
+    &.row--hover > .vxe-body--column,
+    &:hover > .vxe-body--column {
+      background-color: transparent !important;
+    }
+  }
+
+  .vxe-cell {
+    padding: 0 !important;
+    line-height: 1.5;
+  }
+
+  .vxe-table--border-line {
+    border-color: rgb(126 148 176 / 18%) !important;
+  }
+
+  /* 列设置（自定义列）toolbar 与弹窗跟随大屏深色 */
+  .vxe-toolbar {
+    padding: 0;
+    background: transparent;
+
+    .vxe-tools--operate,
+    .vxe-button--item {
+      color: #9aa8b9;
+    }
+
+    .vxe-button {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+      color: #b9c6d6;
+      background: rgb(255 255 255 / 4%);
+      border: 1px solid rgb(126 148 176 / 30%);
+      border-radius: 6px;
+
+      &:hover {
+        color: #edf3fa;
+        background: rgb(111 156 232 / 16%);
+        border-color: rgb(111 156 232 / 55%);
+      }
+    }
+  }
+
+  .vxe-table-custom-wrapper,
+  .vxe-table-custom--header,
+  .vxe-table-custom--body,
+  .vxe-table-custom--panel-list {
+    color: #dbe4ee;
+    background: #12171f;
+  }
+
+  .vxe-table-custom-wrapper {
+    border: 1px solid rgb(126 148 176 / 30%);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 55%);
+  }
+
+  .vxe-table-custom--option,
+  .vxe-table-custom--checkbox-label,
+  .vxe-table-custom--name-option {
+    color: #b9c6d6;
+  }
+
+  .vxe-table-custom--option:hover,
+  .vxe-table-custom--option.is--selected {
+    background: rgb(111 156 232 / 14%);
+  }
+
+  .vxe-table-custom--sort-btn:hover {
+    color: var(--blue);
+  }
+}
+
+.screen-root {
+  --bg: #050506;
+  --panel: rgb(255 255 255 / 7%);
+  --panel2: rgb(255 255 255 / 4%);
+  --line: rgb(255 255 255 / 9%);
+  --line2: rgb(255 255 255 / 16%);
+
+  /* 高透玻璃：极淡的中性白渐变，粒子从面板底下透出来 */
+  --glass-top: rgb(250 251 253 / 7%);
+  --glass-bot: rgb(250 251 253 / 2%);
+  --glass-fill: linear-gradient(
+    160deg,
+    rgb(250 251 253 / 7%) 0%,
+    rgb(250 251 253 / 2.5%) 44%,
+    rgb(250 251 253 / 4.5%) 100%
+  );
+  --edge-hi: rgb(255 255 255 / 54%);
+  --edge-out: rgb(255 255 255 / 13%);
+  --panel-fill: linear-gradient(
+    160deg,
+    rgb(250 251 253 / 7%) 0%,
+    rgb(250 251 253 / 2.5%) 44%,
+    rgb(250 251 253 / 4.5%) 100%
+  );
+  --glass-tint: linear-gradient(
+    162deg,
+    rgb(250 251 253 / 6%) 0%,
+    rgb(250 251 253 / 2%) 50%,
+    rgb(250 251 253 / 4%) 100%
+  );
+
+  /* 折射边框：顶光下重、两侧收窄，形成玻璃厚度感（无单角死白） */
+  --panel-rim: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 34%) 0%,
+      rgb(255 255 255 / 5%) 14%,
+      rgb(255 255 255 / 3%) 86%,
+      rgb(255 255 255 / 24%) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 17%) 0%,
+      rgb(255 255 255 / 2%) 11%,
+      rgb(255 255 255 / 2%) 89%,
+      rgb(255 255 255 / 14%) 100%
+    );
+  --txt: #fff;
+  --txt2: rgb(255 255 255 / 76%);
+  --txt3: rgb(255 255 255 / 54%);
+  --blue: #7fa9ff;
+  --cyan: #4de3c6;
+  --yellow: #ffc76b;
+  --red: #ff7f88;
+  --green: #62e2a6;
+  --orange: #ffab6b;
+  --purple: #a99bff;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--txt);
+  background: radial-gradient(
+      1000px 620px at 50% -10%,
+      #101012 0%,
+      transparent 68%
+    ),
+    radial-gradient(760px 520px at 88% 108%, #0d0d0f 0%, transparent 70%),
+    var(--bg);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ===== 背景装饰层 ===== */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+
+  .bg-scan {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 260px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(255 255 255 / 3%),
+      transparent
+    );
+    animation: scan-move 22s linear infinite;
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 46%,
+      transparent 62%,
+      rgb(6 6 7 / 42%) 100%
+    );
+  }
+
+  /* ===== 侧栏 ===== */
+  aside {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 232px;
+    background: var(--glass-tint);
+    border-right: 1px solid rgb(255 255 255 / 9%);
+    box-shadow:
+      inset -1px 0 0 rgb(255 255 255 / 5%),
+      inset 1px 0 0 rgb(255 255 255 / 6%),
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      18px 0 50px -40px rgb(0 0 0 / 60%);
+  }
+
+  .brand {
+    --brand-logo-h: 44px;
+    --brand-title-fs: 16px;
+
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 16px 14px 14px;
+    overflow: hidden;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+
+    img {
+      display: block;
+      flex: 0 0 auto;
+      max-width: 100%;
+      height: var(--brand-logo-h);
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgb(63 191 176 / 25%));
+    }
+
+    .bt {
+      min-width: 0;
+      line-height: 1.35;
+
+      b {
+        display: block;
+        overflow: hidden;
+        font-size: var(--brand-title-fs);
+        text-overflow: ellipsis;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      span {
+        display: block;
+        overflow: hidden;
+        font-size: clamp(10px, calc(var(--brand-title-fs) * 0.7), 15px);
+        color: var(--txt2);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    /* 上下布局：Logo 在上，名称在下 */
+    &[data-layout="stack"] {
+      flex-direction: column;
+      justify-content: center;
+
+      img {
+        margin-inline: auto;
+      }
+
+      .bt {
+        align-self: stretch;
+        width: 100%;
+      }
+    }
+
+    /* 左右布局：Logo 与名称同一行 */
+    &[data-layout="inline"] {
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+
+      img {
+        max-width: 44%;
+      }
+
+      .bt {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  nav {
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+    overflow: auto;
+  }
+
+  .nav-item {
+    position: relative;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 13px 18px;
+    color: var(--txt2);
+    cursor: pointer;
+    user-select: none;
+    border-left: 3px solid transparent;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      box-shadow 0.2s;
+
+    &:hover {
+      color: var(--txt);
+      background: linear-gradient(
+        90deg,
+        rgb(255 255 255 / 8%),
+        rgb(255 255 255 / 2%)
+      );
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+    }
+
+    &.active {
+      color: #fff;
+      background: linear-gradient(
+          90deg,
+          rgb(255 255 255 / 16%) 0%,
+          rgb(255 255 255 / 5%) 62%,
+          rgb(255 255 255 / 1%) 100%
+        ),
+        linear-gradient(180deg, rgb(255 255 255 / 6%), transparent 60%);
+      border-left-color: rgb(255 255 255 / 58%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 26%),
+        inset 0 -1px 0 rgb(0 0 0 / 18%),
+        inset 0 0 34px -26px #fff;
+
+      &::after {
+        position: absolute;
+        top: 9px;
+        right: 0;
+        bottom: 9px;
+        width: 1px;
+        content: "";
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgb(255 255 255 / 30%),
+          transparent
+        );
+      }
+    }
+
+    svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    &.active svg {
+      filter: drop-shadow(0 0 6px rgb(255 255 255 / 40%));
+    }
+
+    .ext {
+      padding: 1px 5px;
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--cyan);
+      background: rgb(63 191 176 / 8%);
+      border: 1px solid rgb(63 191 176 / 40%);
+      border-radius: 4px;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+    }
+  }
+
+  .foot {
+    padding: 12px 16px;
+    font-size: 10.5px;
+    line-height: 1.75;
+    color: var(--txt3);
+    border-top: 1px solid var(--line);
+
+    b {
+      font-weight: 600;
+      color: var(--txt2);
+    }
+  }
+
+  /* ===== 主区 ===== */
+  main {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  header {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 14px;
+    align-items: center;
+    height: 60px;
+    padding: 0 22px;
+    background: linear-gradient(
+      180deg,
+      rgb(250 251 253 / 7%),
+      rgb(250 251 253 / 2.5%)
+    );
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 30%),
+      0 14px 34px -30px rgb(0 0 0 / 95%);
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(255 255 255 / 28%),
+        rgb(255 255 255 / 16%),
+        transparent
+      );
+      opacity: 0.7;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .crumb {
+      font-size: 12px;
+      color: var(--txt3);
+
+      b {
+        font-weight: 600;
+        color: var(--cyan);
+      }
+    }
+  }
+
+  .hspacer {
+    flex: 1;
+  }
+
+  .clock {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--txt2);
+    letter-spacing: 0.5px;
+  }
+
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: var(--txt2);
+    cursor: pointer;
+    background: var(--glass-fill);
+    border: 1px solid var(--edge-out);
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.5;
+    }
+
+    &:hover {
+      color: #fff;
+      background: rgb(255 255 255 / 12%);
+      border-color: rgb(255 255 255 / 26%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 26%),
+        0 6px 16px -10px rgb(0 0 0 / 80%);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .content {
+    flex: 1;
+    min-height: 0;
+    padding: 18px 22px 26px;
+    overflow-y: auto;
+  }
+
+  .view {
+    display: none;
+
+    &.show {
+      display: block;
+      animation: fade-up 0.32s ease;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .view-head {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 14px;
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--txt3);
+    }
+  }
+
+  /* ===== 面板（高透玻璃 + 折射边框） ===== */
+  .panel {
+    position: relative;
+    margin-bottom: 16px;
+    overflow: hidden;
+    background: var(--glass-fill);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      inset 0 -1px 0 rgb(255 255 255 / 6%),
+      inset 1px 0 0 rgb(255 255 255 / 7%),
+      inset -1px 0 0 rgb(255 255 255 / 7%),
+      0 24px 60px -30px rgb(0 0 0 / 80%);
+    transition: box-shadow 0.26s;
+
+    &:hover {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 24%),
+        inset 0 -1px 0 rgb(255 255 255 / 8%),
+        inset 1px 0 0 rgb(255 255 255 / 10%),
+        inset -1px 0 0 rgb(255 255 255 / 10%),
+        0 30px 70px -30px rgb(0 0 0 / 85%);
+    }
+
+    /* 1.2px 渐变折射边框：亮角 → 暗腰 → 亮角 */
+    &::before {
+      position: absolute;
+      inset: 0;
+      padding: 1.2px;
+      pointer-events: none;
+      content: "";
+      background: var(--panel-rim);
+      border-radius: inherit;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* 斜向柔光扫过（玻璃反光） */
+    &::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background: linear-gradient(
+        118deg,
+        rgb(255 255 255 / 4%) 0%,
+        rgb(255 255 255 / 1%) 26%,
+        transparent 46%
+      );
+      border-radius: inherit;
+    }
+  }
+
+  .panel-head {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent);
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+
+    .bar {
+      width: 3px;
+      height: 13px;
+      background: linear-gradient(180deg, #fff, #9fe8dc);
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgb(120 226 205 / 45%);
+    }
+
+    .right {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--txt3);
+    }
+  }
+
+  .panel-body {
+    padding: 14px 16px;
+  }
+
+  /* ===== 设备监控 / Grafana ===== */
+  .gf-btn {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 26px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #06201c;
+    text-shadow: 0 1px 0 rgb(255 255 255 / 60%);
+    letter-spacing: 1px;
+    cursor: pointer;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 62%), rgb(255 255 255 / 0%) 58%)
+        no-repeat,
+      linear-gradient(160deg, #f6fffd 0%, #d8f4ed 48%, #b7e8dd 100%);
+    border: 1px solid rgb(255 255 255 / 60%);
+    border-radius: 9px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 92%),
+      inset 0 -1px 0 rgb(0 0 0 / 7%),
+      0 8px 20px -12px rgb(120 226 205 / 80%);
+    transition: all 0.22s;
+
+    &:hover:not(.gf-btn--ghost) {
+      background:
+        linear-gradient(
+            180deg,
+            rgb(255 255 255 / 75%),
+            rgb(255 255 255 / 0%) 58%
+          )
+          no-repeat,
+        linear-gradient(160deg, #fff 0%, #e4faf5 48%, #c4f0e7 100%);
+      border-color: rgb(255 255 255 / 78%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 95%),
+        inset 0 -1px 0 rgb(0 0 0 / 6%),
+        0 10px 24px -10px rgb(120 226 205 / 95%);
+      transform: translateY(-2px);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2;
+    }
+
+    &--sm {
+      padding: 7px 16px;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    &--ghost {
+      color: #b6c7d8;
+      text-shadow: none;
+      background: rgb(255 255 255 / 6%);
+      border: 1px solid var(--line2);
+      box-shadow: none;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 18%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 28%);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: rgb(255 255 255 / 38%);
+    background-clip: padding-box;
+  }
+}

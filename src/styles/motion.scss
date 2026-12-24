@@ -1,0 +1,52 @@
+/**
+ * 流畅模式（外观设置 → 流畅模式）
+ * 根节点 html.reduce-motion 的增删由 hooks/useScreenBranding.ts 负责。
+ *
+ * 目标：停掉一切「装饰性」动画与过渡 —— 背景粒子（由页面层 v-if 直接不渲染）、
+ * 扫描光带、路由切换淡入、弹层缩放淡入、hover 过渡、animate.css 入场等，
+ * 只保留「加载中」这类必要的状态反馈。
+ *
+ * 注意：这里用 0.001ms 而不是 none，因为部分组件依赖 transitionend / animationend
+ * 收尾（例如 el-dialog 关闭后置 v-show、transition 组件的 enter/leave 钩子），
+ * 时长归零但仍会派发事件，逻辑才不会卡住。
+ */
+
+html.reduce-motion {
+  scroll-behavior: auto;
+
+  *,
+  *::before,
+  *::after {
+    /* 用近零时长而不是 none：
+       transitionend / animationend 仍会正常派发，el-dialog、<transition>
+       这类依赖事件收尾的组件不会卡在中间态 */
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 扫描光带停下来会僵在半空变成一条亮线，直接隐藏；静态暗角保留 */
+  .bg-scan {
+    display: none !important;
+  }
+
+  /* ===== 必要的状态反馈：这些转圈要继续动，否则用户会以为页面卡死 ===== */
+  .el-icon.is-loading,
+  .is-loading > .el-icon,
+  .el-loading-spinner .circular,
+  .el-loading-spinner .path,
+  .anticon-loading,
+  /* vxe 的转圈是 .vxe-loading--spinner 的 :before/:after 伪元素，
+     必须显式写伪元素选择器，否则会跟上面 *::before 的 0.001ms 一起被冻住 */
+  .vxe-loading--spinner,
+  .vxe-loading--spinner::before,
+  .vxe-loading--spinner::after,
+  .vxe-loading--default-icon,
+  .vxe-loading--chunk {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

@@ -1,0 +1,70 @@
+@use "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    "primary": (
+      "base": #4080ff,
+    ),
+    "success": (
+      "base": #23c343,
+    ),
+    "warning": (
+      "base": #ff9a2e,
+    ),
+    "danger": (
+      "base": #f76560,
+    ),
+    "info": (
+      "base": #a9aeb8,
+    ),
+  ),
+
+  $bg-color: (
+    "page": #fafbff,
+  )
+);
+
+/** 全局SCSS变量 */
+
+:root {
+  --menu-background: #fff;
+  --menu-text: #5e6481;
+  --menu-active-text: var(--el-color-primary);
+  --menu-hover: rgb(55 72 211 / 5%);
+  --sidebar-logo-background: #fff;
+  --el-bg-color-page: #fafbff; // 直接定义 CSS 变量
+  --el-box-shadow-light: #e7f0ff !important;
+  --menu-sys-tilele-color: #002558;
+  //  --el-box-shadow {
+  //   box-shadow: 0px 6 10px 0px #E7F0FF !important;
+  //  }
+  // 修复表格 fixed 列被选中后由于透明色导致叠字的 bug
+  .el-table {
+    --el-table-current-row-bg-color: rgb(235 243 250);
+  }
+
+  --text-color: #5e6481;
+}
+
+/** 暗黑主题 */
+html.dark {
+  --menu-background: var(--el-bg-color-overlay);
+  --menu-text: #a9aeb8;
+  --menu-active-text: var(--el-color-primary);
+  --menu-hover: rgb(0 0 0 / 20%);
+  --sidebar-logo-background: rgb(0 0 0 / 20%);
+  --el-box-shadow-light: #141517 !important;
+  --menu-sys-tilele-color: #a9aeb8;
+  --text-color: #fff;
+}
+
+$menu-background: var(--menu-background); // 菜单背景色
+$menu-text: var(--menu-text); // 菜单文字颜色
+$menu-active-text: var(--menu-active-text); // 菜单激活文字颜色
+$menu-hover: var(--menu-hover); // 菜单悬停背景色
+$sidebar-logo-background: var(--sidebar-logo-background); // 侧边栏 Logo 背景色
+
+$sidebar-width: 270px; // 侧边栏宽度
+$sidebar-width-collapsed: 54px; // 侧边栏收缩宽度
+$sidebar-logo-height: 124px; // 侧边栏 Logo 区域高度(图片 + 系统名称)
+$sidebar-logo-gap: 20px; // 侧边栏 Logo 区域下外边距
+$navbar-height: 50px; // 导航栏高度
+$tags-view-height: 48px; // TagsView 高度

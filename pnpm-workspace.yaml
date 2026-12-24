@@ -1,0 +1,2 @@
+patchedDependencies:
+  vue3-video-play: patches/vue3-video-play.patch

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+
+    <meta name="description" content="通用运维管理 · 监控与策略" />
+    <meta name="keywords" content="运维管理平台,监控告警,策略查询,设备监控" />
+    <title>运维管理平台</title>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="boot">
+        <div class="boot-mark">
+          <span class="boot-ring"></span>
+          <span class="boot-dot"></span>
+        </div>
+        <p class="boot-title">运维管理平台</p>
+        <p class="boot-sub">通用运维管理 · 监控与策略</p>
+        <div class="boot-bar"><span></span></div>
+      </div>
+    </div>
+  </body>
+  <script type="module" src="/src/main.ts"></script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .boot {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, blinkmacsystemfont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", arial, sans-serif;
+      color: #f4f8ff;
+      letter-spacing: 0;
+      background: #050506;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .boot::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 480px;
+      height: 480px;
+      content: "";
+      background: radial-gradient(
+        circle,
+        rgb(77 227 198 / 10%),
+        transparent 62%
+      );
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .boot > * {
+      position: relative;
+    }
+
+    .boot-mark {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 26px;
+    }
+
+    .boot-mark::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(
+        circle,
+        rgb(77 227 198 / 6%),
+        transparent 70%
+      );
+      border-radius: 50%;
+    }
+
+    .boot-ring {
+      position: absolute;
+      inset: 0;
+      width: 64px;
+      height: 64px;
+      border: 2px solid rgb(77 227 198 / 14%);
+      border-top-color: #4de3c6;
+      border-right-color: rgb(77 227 198 / 52%);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgb(77 227 198 / 18%);
+      animation: boot-spin 1s linear infinite;
+    }
+
+    .boot-dot {
+      width: 6px;
+      height: 6px;
+      background: #4de3c6;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgb(77 227 198 / 90%);
+      animation: boot-pulse 1.6s ease-in-out infinite;
+    }
+
+    .boot-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 500;
+      color: #f4f8ff;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      text-shadow: 0 0 20px rgb(77 227 198 / 25%);
+    }
+
+    .boot-sub {
+      margin: 0 0 28px;
+      font-size: 10px;
+      color: #56707a;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+    }
+
+    .boot-bar {
+      position: relative;
+      width: 180px;
+      height: 2px;
+      overflow: hidden;
+      background: rgb(255 255 255 / 8%);
+      border-radius: 2px;
+    }
+
+    .boot-bar span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, #4de3c6, transparent);
+      animation: boot-sweep 1.3s ease-in-out infinite;
+    }
+
+    @keyframes boot-spin {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+
+    @keyframes boot-pulse {
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.7);
+      }
+    }
+
+    @keyframes boot-sweep {
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(222%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boot-ring,
+      .boot-dot {
+        animation: none;
+      }
+
+      .boot-bar span {
+        width: 100%;
+        opacity: 0.5;
+        animation: none;
+      }
+    }
+  </style>
+</html>
